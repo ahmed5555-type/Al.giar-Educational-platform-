@@ -1,0 +1,314 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Tajawal", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+/* 
+  =========================================================================
+  BASE HTML DIRECTIVES & THEMING HARMONY
+  =========================================================================
+*/
+body {
+  font-family: "Cairo", "Tajawal", sans-serif;
+  background-color: #f8fafc; /* Slate 50 */
+  color: #1e293b; /* Slate 800 */
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s ease;
+}
+
+.dark body {
+  background-color: #0b0f19 !important; /* Premium Obsidian Navy/Black */
+  color: #e2e8f0 !important; /* Highly balanced comfort off-white */
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+/* 
+  =========================================================================
+  PROFESSIONAL DARK THEME COLORS (100% HARMONIZED & COHESIVE)
+  =========================================================================
+*/
+
+/* 1. Surfaces, Panels, and Materials */
+.dark .bg-slate-50 {
+  background-color: #080b13 !important; /* Deepest background depth */
+}
+.dark .bg-white {
+  background-color: #111827 !important; /* Premium card background */
+}
+.dark .bg-white\/95 {
+  background-color: rgba(17, 24, 39, 0.95) !important;
+}
+.dark .bg-slate-100 {
+  background-color: #1f2937 !important; /* Secondary container inside card */
+}
+.dark .bg-slate-205,
+.dark .bg-slate-200 {
+  background-color: #1f2937 !important;
+}
+.dark .bg-slate-50/50 {
+  background-color: rgba(31, 41, 55, 0.5) !important;
+}
+
+/* 2. Intelligent Contrast Border & Dividers */
+.dark .border-slate-100,
+.dark .border-slate-150,
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: #374151 !important; /* Structural slate border for nice separation */
+}
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #374151 !important;
+}
+
+/* 3. Typography Hierarchy Overrides */
+.dark .text-slate-900 {
+  color: #ffffff !important; /* Display headings in pure white */
+}
+.dark .text-slate-850,
+.dark .text-slate-800,
+.dark .text-slate-750 {
+  color: #f3f4f6 !important; /* Readable standard text colors */
+}
+.dark .text-slate-700 {
+  color: #d1d5db !important; /* Description values */
+}
+.dark .text-slate-650,
+.dark .text-slate-600,
+.dark .text-slate-550,
+.dark .text-slate-500 {
+  color: #9ca3af !important; /* Captions and subtexts */
+}
+.dark .text-slate-400 {
+  color: #6b7280 !important; /* Placard/metadata items */
+}
+
+/* 4. Elegant Glowing Branding Accents */
+.dark .text-indigo-600,
+.dark .text-indigo-650,
+.dark .text-indigo-700 {
+  color: #818cf8 !important; /* High contrast Indigo against deep dark mode */
+}
+.dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+}
+.dark .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.2) !important;
+}
+.dark .bg-indigo-600 {
+  background-color: #4f46e5 !important;
+}
+.dark .bg-indigo-600:hover {
+  background-color: #6366f1 !important;
+}
+.dark .border-indigo-100,
+.dark .border-indigo-200,
+.dark .border-indigo-300 {
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+/* 5. Colored Badges & Alerts */
+.dark .bg-amber-50\/40,
+.dark .bg-amber-50,
+.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.1) !important;
+}
+.dark .border-amber-200,
+.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.25) !important;
+}
+.dark .text-amber-900,
+.dark .text-amber-800 {
+  color: #fde047 !important;
+}
+
+.dark .bg-emerald-50,
+.dark .bg-green-50,
+.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}
+.dark .border-green-200,
+.dark .border-emerald-250 {
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+.dark .text-green-905,
+.dark .text-green-900,
+.dark .text-emerald-900,
+.dark .text-green-800 {
+  color: #34d399 !important;
+}
+
+.dark .bg-red-50,
+.dark .bg-red-100 {
+  background-color: rgba(244, 63, 94, 0.1) !important;
+}
+.dark .border-red-200 {
+  border-color: rgba(244, 63, 94, 0.25) !important;
+}
+.dark .text-red-900,
+.dark .text-red-800 {
+  color: #fca5a5 !important;
+}
+
+/* 
+  =========================================================================
+  FORM ELEMENTS & INTERACTION STATES
+  =========================================================================
+*/
+.dark input[type="text"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark select,
+.dark textarea {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #374151 !important;
+  transition: all 0.2s ease;
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #4b5563 !important;
+}
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #818cf8 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3) !important;
+}
+
+/* 
+  =========================================================================
+  SHADOWS AND INSPIRED CONTRAST GLOWS
+  =========================================================================
+*/
+.dark .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 8px 10px -6px rgba(0, 0, 0, 0.8) !important;
+}
+.dark .shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.6), 0 2px 4px -2px rgba(0, 0, 0, 0.6) !important;
+}
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.7), 0 4px 6px -4px rgba(0, 0, 0, 0.7) !important;
+}
+.dark .shadow-xs, .dark .shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Cards system */
+.minimal-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.5rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .minimal-card {
+  background: #111827 !important;
+  border-color: #374151 !important;
+}
+
+.minimal-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  border-color: #cbd5e1;
+}
+
+.dark .minimal-card:hover {
+  border-color: #4b5563 !important;
+  box-shadow: 0 12px 24px -5px rgba(0, 0, 0, 0.9) !important;
+  transform: translateY(-2px);
+}
+
+/* 
+  =========================================================================
+  GLOBAL BUTTON HOVER EFFECTS (UNIFORM & GENTLE SCALE)
+  =========================================================================
+*/
+button, 
+a, 
+.interactive-btn {
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+button:hover,
+a:hover,
+.interactive-btn:hover {
+  transform: translateY(-1.5px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.12);
+}
+
+button:active,
+a:active,
+.interactive-btn:active {
+  transform: translateY(0.5px) scale(0.97);
+}
+
+/* Scrollbar rules */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0b0f19 !important;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #374151 !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4b5563 !important;
+}
+
+.dark .bg-indigo-650 {
+  background-color: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+/* Animations */
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Custom premium wave animation for logo icon */
+@keyframes cap-wave {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 0px rgba(99,102,241,0));
+  }
+  30% {
+    transform: rotate(-8deg) scale(1.1);
+    filter: drop-shadow(0 0 6px rgba(99,102,241,0.6));
+  }
+  70% {
+    transform: rotate(8deg) scale(0.95);
+    filter: drop-shadow(0 0 2px rgba(99,102,241,0.3));
+  }
+}
+.animate-cap-wave {
+  animation: cap-wave 4s ease-in-out infinite;
+}
+
+/* Universal smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}

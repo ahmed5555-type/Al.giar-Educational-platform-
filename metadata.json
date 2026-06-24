@@ -1,0 +1,6 @@
+{
+  "name": "المنصة التعليمية المتطورة",
+  "description": "منصة تعليمية مبتكرة وأنيقة تحتوي على 8 مواد دراسية وفيديوهات تفاعلية لكل مادة مع قوالب تشغيل متطورة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
